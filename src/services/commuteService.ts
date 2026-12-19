@@ -189,7 +189,13 @@ function mergeCotralCandidates(
       };
     });
 
-  const liveDeps = new Set(directLive.map((c) => c.dep));
+  const liveDeps = new Set<string>();
+  for (const b of liveBuses) {
+    if (b.isDirectRoute) {
+      liveDeps.add(b.scheduledTime);
+      if (b.estimatedTime) liveDeps.add(b.estimatedTime);
+    }
+  }
   const gtfs = getCotralScheduleForDay(corridor, dayMode)
     .filter((t) => timeToMinutes(t.dep) >= minMins - 5 && !liveDeps.has(t.dep))
     .map((t): SimpleLegCandidate => ({

@@ -115,7 +115,7 @@ export default defineConfig({
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pendolare-live-cache',
-              networkTimeoutSeconds: 6,
+              networkTimeoutSeconds: 12,
               expiration: { maxEntries: 20, maxAgeSeconds: 60 * 15 },
             },
           },

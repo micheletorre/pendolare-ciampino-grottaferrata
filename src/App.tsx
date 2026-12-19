@@ -168,8 +168,25 @@ export function App() {
     const id = window.setInterval(() => {
       setNowHHMM(getNowRomeHHMM());
     }, 20_000);
-    return () => window.clearInterval(id);
-  }, []);
+    const refreshActive = () => {
+      if (mainTab === 'commute') void refreshCommute();
+      else if (mainTab === 'trains') {
+        void loadTrains(trainFrom, trainTo).then(setStandaloneTrains);
+      } else if (mainTab === 'buses' && busSubTab === 'live') {
+        void loadBuses(corridor).then(setStandaloneBuses);
+      }
+    };
+    const refreshId = window.setInterval(refreshActive, 45_000);
+    const onVis = () => {
+      if (document.visibilityState === 'visible') refreshActive();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      window.clearInterval(id);
+      window.clearInterval(refreshId);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [mainTab, refreshCommute, trainFrom, trainTo, busSubTab, corridor]);
 
   useEffect(() => {
     if (!selectedRide) {
