@@ -20,10 +20,13 @@ import {
   getAtac515ForDay,
   getCotralScheduleForDay,
   getNowRomeHHMM,
+  getSuppressedBusKeys,
   getTodayDayMode,
   loadBuses,
   loadRideTimeline,
   loadTrains,
+  makeBusSuppressKey,
+  toggleSuppressedBusKey,
   type DayMode,
 } from './services/commuteService';
 import type {
@@ -104,7 +107,11 @@ export function App() {
     rideId: string;
     isLive: boolean;
     title: string;
+    suppressKey?: string;
   } | null>(null);
+  const [suppressedKeys, setSuppressedKeys] = useState<Set<string>>(() =>
+    getSuppressedBusKeys()
+  );
   const [timeline, setTimeline] = useState<RideTimelineResponse | null>(null);
   const [timelineLoading, setTimelineLoading] = useState<boolean>(false);
   const [timelineError, setTimelineError] = useState<string | null>(null);
@@ -189,8 +196,9 @@ export function App() {
   }, [mainTab, refreshCommute, trainFrom, trainTo, busSubTab, corridor]);
 
   useEffect(() => {
-    if (!selectedRide) {
+    if (!selectedRide || !selectedRide.rideId) {
       setTimeline(null);
+      setTimelineLoading(false);
       setTimelineError(null);
       return;
     }
@@ -239,8 +247,9 @@ export function App() {
         trainsCiampinoFrascati: tCiampinoFrascati?.trains ?? [],
         cotralFrascatiGrotta: bFrascatiGrotta?.buses ?? [],
         cotralAnagninaGrotta: bAnagninaGrotta?.buses ?? [],
+        suppressedKeys,
       }),
-    [nowHHMM, dayMode, tCiampinoFrascati, bFrascatiGrotta, bAnagninaGrotta]
+    [nowHHMM, dayMode, tCiampinoFrascati, bFrascatiGrotta, bAnagninaGrotta, suppressedKeys]
   );
 
   const returnPlans: CommutePlan[] = useMemo(
@@ -254,6 +263,7 @@ export function App() {
         trainsFrascatiCiampino: tFrascatiCiampino?.trains ?? [],
         trainsMarinoCiampino: tMarinoCiampino?.trains ?? [],
         trainsAlbanoCiampino: tAlbanoCiampino?.trains ?? [],
+        suppressedKeys,
       }),
     [
       nowHHMM,
@@ -264,6 +274,7 @@ export function App() {
       tFrascatiCiampino,
       tMarinoCiampino,
       tAlbanoCiampino,
+      suppressedKeys,
     ]
   );
 
@@ -480,11 +491,12 @@ export function App() {
                           key={i}
                           className={`leg-row ${leg.rideId ? 'clickable' : ''}`}
                           onClick={() => {
-                            if (leg.rideId) {
+                            if (leg.rideId || leg.suppressKey) {
                               setSelectedRide({
-                                rideId: leg.rideId,
+                                rideId: leg.rideId ?? '',
                                 isLive: Boolean(leg.isLive),
-                                title: leg.title,
+                                title: `${leg.title} (${leg.depTime})`,
+                                suppressKey: leg.suppressKey,
                               });
                             }
                           }}
@@ -711,23 +723,28 @@ export function App() {
               <div className="simple-list">
                 {(standaloneBuses?.buses ?? [])
                   .filter((b: BusDeparture) => b.isDirectRoute)
-                  .map((b: BusDeparture) => (
+                  .map((b: BusDeparture) => {
+                    const dep = b.estimatedTime ?? b.scheduledTime;
+                    const sKey = makeBusSuppressKey(corridor, dep);
+                    const isSuppressed = suppressedKeys.has(sKey);
+                    return (
                     <button
                       key={b.id}
                       type="button"
-                      className="simple-row clickable"
+                      className={`simple-row clickable ${isSuppressed ? 'cancelled' : ''}`}
                       onClick={() =>
                         setSelectedRide({
                           rideId: b.rideId,
                           isLive: b.isLive,
                           title: b.busNumber
-                            ? `Cotral n. ${b.busNumber}`
-                            : 'Corsa Cotral',
+                            ? `Cotral n. ${b.busNumber} (${dep})`
+                            : `Corsa Cotral (${dep})`,
+                          suppressKey: sKey,
                         })
                       }
                     >
                       <div className="simple-time">
-                        <strong>{b.estimatedTime ?? b.scheduledTime}</strong>
+                        <strong>{dep}</strong>
                         {b.arrivalTime && <span>→ {b.arrivalTime}</span>}
                       </div>
                       <div className="simple-info">
@@ -738,24 +755,29 @@ export function App() {
                           <span>{b.destination}</span>
                         </div>
                         <div className="simple-sub">
-                          <span
-                            className={`chip ${
-                              b.status === 'delayed'
-                                ? 'warn'
-                                : b.status === 'on-time'
-                                  ? 'ok'
-                                  : 'sched'
-                            }`}
-                          >
-                            {b.liveStatusText}
-                          </span>
-                          {b.crowding && (
+                          {isSuppressed ? (
+                            <span className="chip danger">Segnalato soppresso</span>
+                          ) : (
+                            <span
+                              className={`chip ${
+                                b.status === 'delayed'
+                                  ? 'warn'
+                                  : b.status === 'on-time'
+                                    ? 'ok'
+                                    : 'sched'
+                              }`}
+                            >
+                              {b.liveStatusText}
+                            </span>
+                          )}
+                          {b.crowding && !isSuppressed && (
                             <span className="muted-txt">{b.crowding}</span>
                           )}
                         </div>
                       </div>
                     </button>
-                  ))}
+                    );
+                  })}
               </div>
             )
           ) : (
@@ -888,6 +910,27 @@ export function App() {
                 </div>
               </>
             ) : null}
+
+            {selectedRide.suppressKey && (
+              <button
+                type="button"
+                className={`suppress-btn ${
+                  suppressedKeys.has(selectedRide.suppressKey) ? 'active' : ''
+                }`}
+                onClick={() => {
+                  const next = toggleSuppressedBusKey(selectedRide.suppressKey!);
+                  setSuppressedKeys(next);
+                  setSelectedRide(null);
+                }}
+              >
+                <AlertTriangle size={15} />
+                <span>
+                  {suppressedKeys.has(selectedRide.suppressKey)
+                    ? 'Ripristina corsa nei piani di oggi'
+                    : 'Segnala corsa soppressa oggi (escludi dai piani)'}
+                </span>
+              </button>
+            )}
           </div>
         </div>
       )}

@@ -119,6 +119,7 @@ export interface CommuteLeg {
   detail?: string;
   rideId?: string;
   isLive?: boolean;
+  suppressKey?: string;
 }
 
 export interface CommutePlan {

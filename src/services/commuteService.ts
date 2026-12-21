@@ -33,6 +33,50 @@ export function timeToMinutes(hhmm: string): number {
   return h * 60 + m;
 }
 
+export function getTodayRomeKey(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+const SUPPRESSED_STORAGE_KEY = 'pendolare_suppressed_buses_v1';
+
+export function getSuppressedBusKeys(): Set<string> {
+  try {
+    const raw = localStorage.getItem(SUPPRESSED_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw) as { date?: string; keys?: string[] };
+    if (parsed.date !== getTodayRomeKey() || !Array.isArray(parsed.keys)) {
+      return new Set();
+    }
+    return new Set(parsed.keys);
+  } catch {
+    return new Set();
+  }
+}
+
+export function makeBusSuppressKey(corridor: CotralCorridorId | 'any', depTime: string): string {
+  return `${corridor}:${depTime}`;
+}
+
+export function toggleSuppressedBusKey(key: string): Set<string> {
+  const current = getSuppressedBusKeys();
+  if (current.has(key)) current.delete(key);
+  else current.add(key);
+  try {
+    localStorage.setItem(
+      SUPPRESSED_STORAGE_KEY,
+      JSON.stringify({ date: getTodayRomeKey(), keys: [...current] })
+    );
+  } catch {
+    // ignore storage errors
+  }
+  return new Set(current);
+}
+
 export function getNowRomeHHMM(): string {
   return new Intl.DateTimeFormat('it-IT', {
     timeZone: 'Europe/Rome',
@@ -164,11 +208,17 @@ function mergeCotralCandidates(
   liveBuses: BusDeparture[],
   corridor: CotralCorridorId,
   dayMode: DayMode,
-  minDepHHMM: string
+  minDepHHMM: string,
+  suppressedKeys: Set<string>
 ): SimpleLegCandidate[] {
   const minMins = timeToMinutes(minDepHHMM);
+  const hasLiveBoard = liveBuses.length > 0;
+  const isSuppressed = (dep: string, sched?: string) =>
+    suppressedKeys.has(makeBusSuppressKey(corridor, dep)) ||
+    (sched ? suppressedKeys.has(makeBusSuppressKey(corridor, sched)) : false);
+
   const directLive = liveBuses
-    .filter((b) => b.isDirectRoute && b.arrivalTime)
+    .filter((b) => b.isDirectRoute && b.arrivalTime && !isSuppressed(b.estimatedTime ?? b.scheduledTime, b.scheduledTime))
     .map((b): SimpleLegCandidate => {
       const dep = b.estimatedTime ?? b.scheduledTime;
       return {
@@ -196,8 +246,15 @@ function mergeCotralCandidates(
       if (b.estimatedTime) liveDeps.add(b.estimatedTime);
     }
   }
+  // If Cotral live board responded, do not resurrect cancelled buses inside the next 105 min
+  const gtfsMinMins = hasLiveBoard ? minMins + 105 : minMins - 5;
   const gtfs = getCotralScheduleForDay(corridor, dayMode)
-    .filter((t) => timeToMinutes(t.dep) >= minMins - 5 && !liveDeps.has(t.dep))
+    .filter(
+      (t) =>
+        timeToMinutes(t.dep) >= gtfsMinMins &&
+        !liveDeps.has(t.dep) &&
+        !isSuppressed(t.dep)
+    )
     .map((t): SimpleLegCandidate => ({
       dep: t.dep,
       arr: t.arr,
@@ -218,6 +275,7 @@ export function buildMorningPlans(params: {
   trainsCiampinoFrascati: TrainDeparture[];
   cotralFrascatiGrotta: BusDeparture[];
   cotralAnagninaGrotta: BusDeparture[];
+  suppressedKeys?: Set<string>;
 }): { plans: CommutePlan[]; cancelledTrainAlert: TrainDeparture | null } {
   const {
     nowHHMM,
@@ -225,6 +283,7 @@ export function buildMorningPlans(params: {
     trainsCiampinoFrascati,
     cotralFrascatiGrotta,
     cotralAnagninaGrotta,
+    suppressedKeys = new Set<string>(),
   } = params;
 
   const cancelledTrainAlert =
@@ -234,13 +293,15 @@ export function buildMorningPlans(params: {
     cotralFrascatiGrotta,
     'frascati_grottaferrata',
     dayMode,
-    nowHHMM
+    nowHHMM,
+    suppressedKeys
   );
   const cotralAnagnina = mergeCotralCandidates(
     cotralAnagninaGrotta,
     'anagnina_grottaferrata',
     dayMode,
-    nowHHMM
+    nowHHMM,
+    suppressedKeys
   );
   const atac515List = getAtac515ForDay('ciampino_anagnina', dayMode).filter(
     (b) => timeToMinutes(b.dep) >= timeToMinutes(nowHHMM) - 3
@@ -318,6 +379,7 @@ export function buildMorningPlans(params: {
           detail: `Dir. ${matchingBus.dest}`,
           rideId: matchingBus.rideId,
           isLive: matchingBus.isLive,
+          suppressKey: makeBusSuppressKey('frascati_grottaferrata', matchingBus.dep),
         },
       ],
     });
@@ -368,6 +430,7 @@ export function buildMorningPlans(params: {
           detail: `Dir. ${matchingCotral.dest}`,
           rideId: matchingCotral.rideId,
           isLive: matchingCotral.isLive,
+          suppressKey: makeBusSuppressKey('anagnina_grottaferrata', matchingCotral.dep),
         },
       ],
     });
@@ -391,6 +454,7 @@ export function buildReturnPlans(params: {
   trainsFrascatiCiampino: TrainDeparture[];
   trainsMarinoCiampino: TrainDeparture[];
   trainsAlbanoCiampino: TrainDeparture[];
+  suppressedKeys?: Set<string>;
 }): CommutePlan[] {
   const {
     nowHHMM,
@@ -401,6 +465,7 @@ export function buildReturnPlans(params: {
     trainsFrascatiCiampino,
     trainsMarinoCiampino,
     trainsAlbanoCiampino,
+    suppressedKeys = new Set<string>(),
   } = params;
 
   const plans: CommutePlan[] = [];
@@ -410,7 +475,8 @@ export function buildReturnPlans(params: {
     cotralGrottaFrascati,
     'grottaferrata_frascati',
     dayMode,
-    nowHHMM
+    nowHHMM,
+    suppressedKeys
   );
   for (const bus of cFrascati.slice(0, 3)) {
     const busArrMins = timeToMinutes(bus.arr);
@@ -444,6 +510,7 @@ export function buildReturnPlans(params: {
           statusKind: bus.statusKind,
           rideId: bus.rideId,
           isLive: bus.isLive,
+          suppressKey: makeBusSuppressKey('grottaferrata_frascati', bus.dep),
         },
         {
           mode: 'train',
@@ -465,7 +532,8 @@ export function buildReturnPlans(params: {
     cotralGrottaAnagnina,
     'grottaferrata_anagnina',
     dayMode,
-    nowHHMM
+    nowHHMM,
+    suppressedKeys
   );
   const atacReturnList = getAtac515ForDay('anagnina_ciampino', dayMode);
   for (const bus of cAnagnina.slice(0, 3)) {
@@ -498,6 +566,7 @@ export function buildReturnPlans(params: {
           statusKind: bus.statusKind,
           rideId: bus.rideId,
           isLive: bus.isLive,
+          suppressKey: makeBusSuppressKey('grottaferrata_anagnina', bus.dep),
         },
         {
           mode: 'atac515',
@@ -518,7 +587,8 @@ export function buildReturnPlans(params: {
     cotralGrottaMarinoAlbano,
     'grottaferrata_albano',
     dayMode,
-    nowHHMM
+    nowHHMM,
+    suppressedKeys
   );
   for (const bus of cAlbano.slice(0, 3)) {
     const busArrMins = timeToMinutes(bus.arr);
@@ -564,6 +634,7 @@ export function buildReturnPlans(params: {
           detail: `Dir. ${bus.dest}`,
           rideId: bus.rideId,
           isLive: bus.isLive,
+          suppressKey: makeBusSuppressKey('grottaferrata_albano', bus.dep),
         },
         {
           mode: 'train',
