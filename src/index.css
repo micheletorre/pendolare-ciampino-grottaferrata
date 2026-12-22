@@ -752,3 +752,50 @@ select {
   background: var(--green-soft);
   color: #34d399;
 }
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 2px;
+}
+
+.slot-chip {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slot-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #082f49;
+}
+
+.slot-time-input {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.reduced-note {
+  font-size: 0.74rem;
+  color: #fde68a;
+  background: var(--warn-soft);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 8px;
+  padding: 6px 10px;
+}

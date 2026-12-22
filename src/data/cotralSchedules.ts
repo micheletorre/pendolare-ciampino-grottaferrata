@@ -1,4 +1,4 @@
-// Orari ufficiali Cotral estratti dal feed GTFS (scolastico + ridotto non scolastico)
+// Orari ufficiali Cotral estratti dal feed GTFS (scolastico + ridotto non scolastico 2026-12-21)
 export interface CotralScheduledTrip {
   dep: string;
   arr: string;
@@ -29,6 +29,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "05:15",
+      "arr": "05:27",
+      "dest": "POMEZIA | Via del Mare Via Cavour",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "05:50",
       "arr": "05:59",
       "dest": "POMEZIA | Via del Mare Via Cavour",
@@ -36,6 +45,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "05:50",
+      "arr": "06:02",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "05:55",
@@ -54,6 +72,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "06:36",
+      "arr": "06:43",
+      "dest": "TORVAIANICA | Piazza Italia",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "06:50",
@@ -137,6 +164,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:05",
+      "arr": "08:17",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:10",
       "arr": "08:22",
       "dest": "VELLETRI | Stazione FS",
@@ -144,6 +180,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "08:10",
+      "arr": "08:22",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "08:15",
+      "arr": "08:29",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "08:24",
@@ -164,6 +218,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:35",
+      "arr": "08:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:40",
       "arr": "08:52",
       "dest": "VELLETRI | Stazione FS",
@@ -179,7 +242,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "09:10",
@@ -191,13 +254,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "09:30",
+      "arr": "09:42",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:35",
       "arr": "09:47",
       "dest": "ALBANO | Piazza Mazzini",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "09:45",
@@ -263,6 +335,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "10:45",
+      "arr": "10:57",
+      "dest": "TORVAIANICA | Piazza Italia",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "11:05",
       "arr": "11:15",
       "dest": "VELLETRI | Stazione FS",
@@ -290,6 +371,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "11:35",
+      "arr": "11:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "11:50",
       "arr": "12:00",
       "dest": "VELLETRI | Stazione FS",
@@ -315,6 +405,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "12:35",
+      "arr": "12:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "12:40",
@@ -351,6 +450,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "13:45",
+      "arr": "13:57",
+      "dest": "TORVAIANICA | Piazza Italia",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "14:15",
@@ -398,6 +506,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "14:35",
+      "arr": "14:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "14:50",
       "arr": "14:59",
       "dest": "VELLETRI | Stazione FS",
@@ -440,7 +557,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "15:40",
@@ -476,7 +593,25 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "16:35",
+      "arr": "16:49",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "16:40",
+      "arr": "16:52",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "16:42",
@@ -533,13 +668,31 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:35",
+      "arr": "17:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:45",
       "arr": "17:57",
       "dest": "ALBANO | Piazza Mazzini",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "17:50",
+      "arr": "18:02",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "17:55",
@@ -575,7 +728,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "18:40",
@@ -605,6 +758,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:10",
+      "arr": "19:24",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "19:20",
       "arr": "19:32",
       "dest": "VELLETRI | Stazione FS",
@@ -623,6 +785,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:20",
+      "arr": "19:32",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "19:25",
+      "arr": "19:39",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "19:26",
       "arr": "19:36",
       "dest": "MARINO | Piazza Matteotti",
@@ -630,6 +810,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "19:35",
+      "arr": "19:47",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "19:40",
@@ -648,6 +837,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "21:00",
+      "arr": "21:12",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "21:02",
@@ -706,6 +904,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "07:07",
+      "arr": "07:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "07:08",
       "arr": "07:18",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -742,6 +949,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "07:47",
+      "arr": "08:00",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "07:51",
       "arr": "08:25",
       "dest": "FRASCATI | Piazza Marconi",
@@ -775,7 +991,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "08:03",
@@ -805,6 +1021,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:57",
+      "arr": "09:10",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:59",
       "arr": "09:25",
       "dest": "FRASCATI | Piazza Marconi",
@@ -812,6 +1037,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "09:07",
+      "arr": "09:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "09:08",
@@ -868,6 +1102,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "10:12",
+      "arr": "10:30",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "10:32",
       "arr": "10:45",
       "dest": "FRASCATI | Piazza Marconi",
@@ -895,6 +1138,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "10:57",
+      "arr": "11:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "11:02",
+      "arr": "11:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "11:24",
       "arr": "11:34",
       "dest": "FRASCATI | Piazza Marconi",
@@ -919,7 +1180,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "12:28",
@@ -946,7 +1207,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "13:11",
@@ -994,6 +1255,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "13:52",
+      "arr": "14:10",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "14:05",
       "arr": "14:23",
       "dest": "FRASCATI | Piazza Marconi",
@@ -1010,6 +1280,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "14:22",
+      "arr": "14:35",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "14:26",
@@ -1054,7 +1333,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "15:20",
@@ -1102,6 +1381,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "15:57",
+      "arr": "16:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "16:12",
+      "arr": "16:30",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:17",
       "arr": "16:43",
       "dest": "FRASCATI | Piazza Marconi",
@@ -1109,6 +1406,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:32",
+      "arr": "16:50",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "16:37",
+      "arr": "16:50",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "16:38",
@@ -1153,7 +1468,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "17:02",
@@ -1174,6 +1489,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:37",
+      "arr": "17:50",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "17:37",
+      "arr": "17:55",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:47",
       "arr": "18:05",
       "dest": "FRASCATI | Piazza Marconi",
@@ -1183,6 +1516,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:57",
+      "arr": "18:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "18:04",
       "arr": "18:15",
       "dest": "FRASCATI | Piazza Marconi",
@@ -1190,6 +1532,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "18:22",
+      "arr": "18:50",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "18:37",
@@ -1217,6 +1568,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "18:57",
+      "arr": "19:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "19:07",
@@ -1255,6 +1615,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:57",
+      "arr": "20:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "20:44",
       "arr": "20:55",
       "dest": "FRASCATI | Piazza Marconi",
@@ -1262,6 +1631,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "20:57",
+      "arr": "21:15",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "21:02",
@@ -1280,6 +1658,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "22:02",
+      "arr": "22:20",
+      "dest": "FRASCATI | Piazza Marconi",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "22:07",
@@ -1320,6 +1707,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "05:45",
+      "arr": "06:13",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "06:00",
       "arr": "06:24",
       "dest": "SEGNI | Viale Ungheria Via Montelanico",
@@ -1336,6 +1732,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "06:15",
+      "arr": "06:43",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "06:20",
@@ -1356,6 +1761,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "06:30",
+      "arr": "06:58",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "06:35",
       "arr": "07:01",
       "dest": "COLLEFERRO | Via Latina (ITIS)",
@@ -1363,6 +1777,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "06:45",
+      "arr": "07:10",
+      "dest": "COLLEFERRO | Stazione FS",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "07:00",
@@ -1428,6 +1851,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "07:40",
+      "arr": "08:08",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "07:50",
       "arr": "08:36",
       "dest": "MARINO | Piazza Matteotti",
@@ -1435,6 +1867,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "07:50",
+      "arr": "08:29",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "07:55",
@@ -1473,6 +1914,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:05",
+      "arr": "08:35",
+      "dest": "COLLEFERRO | Stazione FS",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:15",
       "arr": "08:45",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1500,6 +1950,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:40",
+      "arr": "09:08",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "08:45",
+      "arr": "09:13",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:00",
       "arr": "09:29",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1515,7 +1983,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "09:30",
@@ -1536,6 +2004,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "09:40",
+      "arr": "10:08",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:50",
       "arr": "10:18",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1543,6 +2020,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "10:00",
+      "arr": "10:28",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "10:30",
@@ -1569,7 +2055,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "10:50",
@@ -1635,6 +2121,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "11:30",
+      "arr": "11:58",
+      "dest": "COLLEFERRO | Stazione FS",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "11:35",
       "arr": "12:12",
       "dest": "ALBANO | Piazza Mazzini",
@@ -1650,7 +2145,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "11:55",
@@ -1698,6 +2193,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "12:30",
+      "arr": "12:58",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "13:00",
       "arr": "13:21",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1705,6 +2209,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "13:00",
+      "arr": "13:28",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "13:00",
+      "arr": "13:28",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "13:10",
@@ -1761,6 +2283,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "13:20",
+      "arr": "13:48",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "13:20",
+      "arr": "13:48",
+      "dest": "ROCCA DI PAPA | Campi di Annibale",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "13:25",
       "arr": "13:52",
       "dest": "MARINO | Piazza Matteotti",
@@ -1768,6 +2308,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "13:30",
+      "arr": "13:58",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "13:45",
@@ -1786,6 +2335,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "14:00",
+      "arr": "14:28",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "14:05",
@@ -1833,6 +2391,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "14:20",
+      "arr": "14:47",
+      "dest": "COLLEFERRO | Stazione FS",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "14:35",
       "arr": "15:10",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1866,7 +2433,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "15:10",
@@ -1876,6 +2443,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "15:10",
+      "arr": "15:38",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "15:25",
@@ -1896,6 +2472,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "15:50",
+      "arr": "16:18",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:00",
       "arr": "16:31",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1903,6 +2488,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:05",
+      "arr": "16:33",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "16:10",
@@ -1914,6 +2508,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "16:10",
+      "arr": "16:49",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:15",
       "arr": "16:52",
       "dest": "MARINO | Piazza Matteotti",
@@ -1921,6 +2524,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:15",
+      "arr": "16:43",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "16:25",
@@ -1977,6 +2589,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "16:30",
+      "arr": "16:58",
+      "dest": "ROCCA DI PAPA | Campi di Annibale",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:45",
       "arr": "17:16",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -1993,6 +2614,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:50",
+      "arr": "17:18",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "17:00",
@@ -2040,6 +2670,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:10",
+      "arr": "17:43",
+      "dest": "COLLEFERRO | Largo Oberdan",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:30",
       "arr": "17:54",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -2055,7 +2694,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "17:30",
@@ -2076,6 +2715,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:30",
+      "arr": "17:58",
+      "dest": "ROCCA DI PAPA | Campi di Annibale",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:50",
       "arr": "18:23",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -2085,13 +2733,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:50",
+      "arr": "18:18",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:55",
       "arr": "18:28",
       "dest": "COLLEFERRO | Stazione FS",
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "18:10",
@@ -2110,6 +2767,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "18:10",
+      "arr": "18:38",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "18:15",
@@ -2148,6 +2814,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "18:45",
+      "arr": "19:24",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "18:50",
       "arr": "19:23",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -2164,6 +2839,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "19:00",
+      "arr": "19:39",
+      "dest": "MARINO | Piazza Matteotti",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "19:10",
+      "arr": "19:38",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "19:20",
@@ -2193,13 +2886,31 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:30",
+      "arr": "19:58",
+      "dest": "ROCCA DI PAPA | Campi di Annibale",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "19:40",
       "arr": "20:08",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "19:55",
+      "arr": "20:23",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "20:00",
@@ -2220,6 +2931,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "20:00",
+      "arr": "20:28",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "20:15",
       "arr": "20:40",
       "dest": "MARINO | Piazza Matteotti",
@@ -2235,7 +2955,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "20:50",
@@ -2265,6 +2985,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "21:30",
+      "arr": "21:58",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "22:15",
       "arr": "22:38",
       "dest": "ROCCA DI PAPA | Piazza della Repubblica",
@@ -2281,6 +3010,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "22:15",
+      "arr": "22:43",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "22:30",
@@ -2308,6 +3046,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "23:30",
+      "arr": "23:58",
+      "dest": "ROCCA DI PAPA | Piazza della Repubblica",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     }
   ],
   "grottaferrata_anagnina": [
@@ -2330,6 +3077,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "05:12",
+      "arr": "05:40",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "05:22",
       "arr": "05:43",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2348,6 +3104,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "05:27",
+      "arr": "05:55",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "05:39",
       "arr": "06:00",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2357,6 +3122,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "05:42",
+      "arr": "06:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "05:43",
       "arr": "06:04",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2364,6 +3138,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "05:47",
+      "arr": "06:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "05:57",
@@ -2438,13 +3221,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "06:37",
+      "arr": "07:05",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "06:57",
       "arr": "07:28",
       "dest": "ROMA | Anagnina (Metro A)",
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "06:59",
@@ -2456,6 +3248,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "07:02",
+      "arr": "07:40",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "07:06",
       "arr": "07:45",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2465,6 +3266,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "07:07",
+      "arr": "08:00",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "07:08",
       "arr": "07:45",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2472,6 +3282,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "07:08",
+      "arr": "07:55",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "07:21",
@@ -2490,6 +3309,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "07:32",
+      "arr": "08:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "07:33",
@@ -2552,7 +3380,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "08:12",
@@ -2562,6 +3390,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "08:12",
+      "arr": "08:50",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "08:12",
+      "arr": "08:40",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "08:18",
@@ -2609,6 +3455,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:47",
+      "arr": "09:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:49",
       "arr": "09:20",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2618,6 +3473,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:57",
+      "arr": "09:29",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:04",
       "arr": "09:30",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2625,6 +3489,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "09:07",
+      "arr": "09:55",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "09:08",
@@ -2672,6 +3545,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "09:32",
+      "arr": "10:05",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "09:42",
+      "arr": "10:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:48",
       "arr": "10:17",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2714,7 +3605,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "10:45",
@@ -2723,7 +3614,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "10:45",
@@ -2735,6 +3626,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "11:12",
+      "arr": "11:40",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "11:40",
       "arr": "12:05",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2742,6 +3642,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "11:42",
+      "arr": "12:15",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "11:43",
@@ -2768,7 +3677,16 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "12:27",
+      "arr": "12:55",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "12:32",
@@ -2778,6 +3696,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "12:35",
+      "arr": "13:03",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "12:42",
@@ -2816,6 +3743,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "12:52",
+      "arr": "13:25",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "13:22",
       "arr": "13:49",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2841,6 +3777,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "13:37",
+      "arr": "14:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "13:42",
@@ -2879,6 +3824,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "14:02",
+      "arr": "14:40",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "14:19",
       "arr": "14:47",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2886,6 +3840,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "14:22",
+      "arr": "15:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "14:35",
@@ -2913,6 +3876,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "14:42",
+      "arr": "15:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "14:53",
@@ -2948,7 +3920,16 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "15:32",
+      "arr": "16:05",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "15:40",
@@ -2969,6 +3950,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "15:42",
+      "arr": "16:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:21",
       "arr": "16:47",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -2985,6 +3975,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:27",
+      "arr": "17:05",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "16:38",
@@ -3014,6 +4013,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "16:43",
+      "arr": "17:20",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "16:44",
       "arr": "17:11",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -3021,6 +4029,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "16:57",
+      "arr": "17:25",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "17:00",
@@ -3048,6 +4065,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "17:17",
+      "arr": "17:50",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "17:37",
+      "arr": "18:15",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "17:38",
@@ -3086,6 +4121,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "18:27",
+      "arr": "19:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "18:40",
       "arr": "19:20",
       "dest": "ROMA | Anagnina (Metro A)",
@@ -3113,13 +4157,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "18:57",
+      "arr": "19:35",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "18:59",
       "arr": "19:24",
       "dest": "ROMA | Anagnina (Metro A)",
       "feriale": true,
       "sabato": false,
       "festivo": false,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "19:34",
@@ -3131,13 +4184,31 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:42",
+      "arr": "20:10",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "19:47",
+      "arr": "20:15",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "19:57",
       "arr": "20:25",
       "dest": "ROMA | Anagnina (Metro A)",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "20:07",
@@ -3147,6 +4218,24 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "20:07",
+      "arr": "20:35",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "20:12",
+      "arr": "20:45",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "20:19",
@@ -3165,6 +4254,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": true,
       "ridotto": false
+    },
+    {
+      "dep": "21:32",
+      "arr": "22:00",
+      "dest": "ROMA | Anagnina (Metro A)",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "21:38",
@@ -3206,6 +4304,15 @@ export const COTRAL_SCHEDULES: Record<
     }
   ],
   "grottaferrata_albano": [
+    {
+      "dep": "06:02",
+      "arr": "06:25",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
     {
       "dep": "06:07",
       "arr": "06:30",
@@ -3270,6 +4377,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:17",
+      "arr": "08:40",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:22",
       "arr": "08:45",
       "dest": "VELLETRI | Stazione FS",
@@ -3277,6 +4393,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "08:22",
+      "arr": "08:45",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "08:34",
@@ -3288,13 +4413,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "08:47",
+      "arr": "09:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "08:57",
       "arr": "09:20",
       "dest": "ALBANO | Piazza Mazzini",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "09:22",
@@ -3306,13 +4440,22 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "09:42",
+      "arr": "10:05",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "09:47",
       "arr": "10:10",
       "dest": "ALBANO | Piazza Mazzini",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "09:54",
@@ -3378,6 +4521,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "11:47",
+      "arr": "12:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "12:00",
       "arr": "12:23",
       "dest": "VELLETRI | Stazione FS",
@@ -3385,6 +4537,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": false,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "12:47",
+      "arr": "13:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "12:50",
@@ -3441,6 +4602,15 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "14:47",
+      "arr": "15:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "14:59",
       "arr": "15:19",
       "dest": "VELLETRI | Stazione FS",
@@ -3465,7 +4635,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "15:49",
@@ -3501,7 +4671,16 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "16:52",
+      "arr": "17:15",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "17:09",
@@ -3540,13 +4719,31 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "17:47",
+      "arr": "18:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "17:57",
       "arr": "18:20",
       "dest": "ALBANO | Piazza Mazzini",
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
+    },
+    {
+      "dep": "18:02",
+      "arr": "18:25",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "18:09",
@@ -3582,7 +4779,7 @@ export const COTRAL_SCHEDULES: Record<
       "feriale": false,
       "sabato": false,
       "festivo": true,
-      "ridotto": false
+      "ridotto": true
     },
     {
       "dep": "18:50",
@@ -3612,6 +4809,24 @@ export const COTRAL_SCHEDULES: Record<
       "ridotto": false
     },
     {
+      "dep": "19:32",
+      "arr": "19:55",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
+      "dep": "19:47",
+      "arr": "20:10",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
+    },
+    {
       "dep": "19:51",
       "arr": "20:14",
       "dest": "VELLETRI | Stazione FS",
@@ -3637,6 +4852,15 @@ export const COTRAL_SCHEDULES: Record<
       "sabato": true,
       "festivo": false,
       "ridotto": false
+    },
+    {
+      "dep": "21:12",
+      "arr": "21:35",
+      "dest": "ALBANO | Piazza Mazzini",
+      "feriale": false,
+      "sabato": false,
+      "festivo": false,
+      "ridotto": true
     },
     {
       "dep": "21:20",

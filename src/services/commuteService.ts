@@ -7,6 +7,12 @@ import {
   COTRAL_SCHEDULES,
   type CotralScheduledTrip,
 } from '../data/cotralSchedules';
+import {
+  STATIC_FL4_ALBANO_CIAMPINO,
+  STATIC_FL4_CIAMPINO_FRASCATI,
+  STATIC_FL4_FRASCATI_CIAMPINO,
+  STATIC_FL4_MARINO_CIAMPINO,
+} from '../data/fl4Schedule';
 import type {
   BusDeparture,
   BusesResponse,
@@ -20,10 +26,22 @@ import type {
 
 export type DayMode = 'feriale' | 'ridotto' | 'sabato' | 'festivo';
 
+export function isSchoolHolidayPeriod(date = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+  // Christmas school break 2026-12-23 .. 2027-01-06
+  return parts >= '2026-12-23' && parts <= '2027-01-06';
+}
+
 export function getTodayDayMode(date = new Date()): DayMode {
   const day = date.getDay();
   if (day === 0) return 'festivo';
   if (day === 6) return 'sabato';
+  if (isSchoolHolidayPeriod(date)) return 'ridotto';
   return 'feriale';
 }
 
@@ -204,50 +222,84 @@ interface SimpleLegCandidate {
   statusKind: 'ok' | 'warn' | 'danger' | 'sched';
 }
 
+function mergeTrainCandidates(
+  liveTrains: TrainDeparture[],
+  staticTrains: TrainDeparture[],
+  targetHHMM: string,
+  isCustomSlot: boolean
+): TrainDeparture[] {
+  const minMins = timeToMinutes(targetHHMM) - 5;
+  const liveFiltered = liveTrains.filter(
+    (t) => timeToMinutes(t.departureTime) >= minMins
+  );
+  if (!isCustomSlot && liveFiltered.length > 0) {
+    return liveFiltered;
+  }
+  const liveTimes = new Set(liveFiltered.map((t) => t.departureTime));
+  const staticFiltered = staticTrains.filter(
+    (t) => timeToMinutes(t.departureTime) >= minMins && !liveTimes.has(t.departureTime)
+  );
+  return [...liveFiltered, ...staticFiltered].sort(
+    (a, b) => timeToMinutes(a.departureTime) - timeToMinutes(b.departureTime)
+  );
+}
+
 function mergeCotralCandidates(
   liveBuses: BusDeparture[],
   corridor: CotralCorridorId,
   dayMode: DayMode,
   minDepHHMM: string,
-  suppressedKeys: Set<string>
+  suppressedKeys: Set<string>,
+  isCustomSlot = false
 ): SimpleLegCandidate[] {
   const minMins = timeToMinutes(minDepHHMM);
-  const hasLiveBoard = liveBuses.length > 0;
+  const nowMins = timeToMinutes(getNowRomeHHMM());
+  const useLiveWindow =
+    liveBuses.length > 0 && !isCustomSlot && Math.abs(minMins - nowMins) <= 15;
   const isSuppressed = (dep: string, sched?: string) =>
     suppressedKeys.has(makeBusSuppressKey(corridor, dep)) ||
     (sched ? suppressedKeys.has(makeBusSuppressKey(corridor, sched)) : false);
 
-  const directLive = liveBuses
-    .filter((b) => b.isDirectRoute && b.arrivalTime && !isSuppressed(b.estimatedTime ?? b.scheduledTime, b.scheduledTime))
-    .map((b): SimpleLegCandidate => {
-      const dep = b.estimatedTime ?? b.scheduledTime;
-      return {
-        dep,
-        arr: b.arrivalTime!,
-        dest: b.destination,
-        isLive: b.isLive,
-        rideId: b.rideId,
-        busNumber: b.busNumber,
-        statusLabel:
-          b.status === 'delayed' && b.delayMinutes
-            ? `+${b.delayMinutes}m · ${b.liveStatusText}`
-            : b.status === 'on-time'
-              ? 'In orario (Live)'
-              : 'Programmato',
-        statusKind:
-          b.status === 'delayed' ? 'warn' : b.status === 'on-time' ? 'ok' : 'sched',
-      };
-    });
+  const directLive = !isCustomSlot
+    ? liveBuses
+        .filter(
+          (b) =>
+            b.isDirectRoute &&
+            b.arrivalTime &&
+            !isSuppressed(b.estimatedTime ?? b.scheduledTime, b.scheduledTime)
+        )
+        .map((b): SimpleLegCandidate => {
+          const dep = b.estimatedTime ?? b.scheduledTime;
+          return {
+            dep,
+            arr: b.arrivalTime!,
+            dest: b.destination,
+            isLive: b.isLive,
+            rideId: b.rideId,
+            busNumber: b.busNumber,
+            statusLabel:
+              b.status === 'delayed' && b.delayMinutes
+                ? `+${b.delayMinutes}m · ${b.liveStatusText}`
+                : b.status === 'on-time'
+                  ? 'In orario (Live)'
+                  : 'Programmato',
+            statusKind:
+              b.status === 'delayed' ? 'warn' : b.status === 'on-time' ? 'ok' : 'sched',
+          };
+        })
+    : [];
 
   const liveDeps = new Set<string>();
-  for (const b of liveBuses) {
-    if (b.isDirectRoute) {
-      liveDeps.add(b.scheduledTime);
-      if (b.estimatedTime) liveDeps.add(b.estimatedTime);
+  if (!isCustomSlot) {
+    for (const b of liveBuses) {
+      if (b.isDirectRoute) {
+        liveDeps.add(b.scheduledTime);
+        if (b.estimatedTime) liveDeps.add(b.estimatedTime);
+      }
     }
   }
-  // If Cotral live board responded, do not resurrect cancelled buses inside the next 105 min
-  const gtfsMinMins = hasLiveBoard ? minMins + 105 : minMins - 5;
+  // If Cotral live board responded in live mode, do not resurrect cancelled buses inside next 105 min
+  const gtfsMinMins = useLiveWindow ? minMins + 105 : minMins - 5;
   const gtfs = getCotralScheduleForDay(corridor, dayMode)
     .filter(
       (t) =>
@@ -271,6 +323,7 @@ function mergeCotralCandidates(
 
 export function buildMorningPlans(params: {
   nowHHMM: string;
+  isCustomSlot?: boolean;
   dayMode: DayMode;
   trainsCiampinoFrascati: TrainDeparture[];
   cotralFrascatiGrotta: BusDeparture[];
@@ -279,6 +332,7 @@ export function buildMorningPlans(params: {
 }): { plans: CommutePlan[]; cancelledTrainAlert: TrainDeparture | null } {
   const {
     nowHHMM,
+    isCustomSlot = false,
     dayMode,
     trainsCiampinoFrascati,
     cotralFrascatiGrotta,
@@ -286,22 +340,31 @@ export function buildMorningPlans(params: {
     suppressedKeys = new Set<string>(),
   } = params;
 
-  const cancelledTrainAlert =
-    trainsCiampinoFrascati.find((t) => t.status === 'cancelled') ?? null;
+  const cancelledTrainAlert = !isCustomSlot
+    ? trainsCiampinoFrascati.find((t) => t.status === 'cancelled') ?? null
+    : null;
 
+  const trainsCF = mergeTrainCandidates(
+    trainsCiampinoFrascati,
+    STATIC_FL4_CIAMPINO_FRASCATI,
+    nowHHMM,
+    isCustomSlot
+  );
   const cotralFrascati = mergeCotralCandidates(
     cotralFrascatiGrotta,
     'frascati_grottaferrata',
     dayMode,
     nowHHMM,
-    suppressedKeys
+    suppressedKeys,
+    isCustomSlot
   );
   const cotralAnagnina = mergeCotralCandidates(
     cotralAnagninaGrotta,
     'anagnina_grottaferrata',
     dayMode,
     nowHHMM,
-    suppressedKeys
+    suppressedKeys,
+    isCustomSlot
   );
   const atac515List = getAtac515ForDay('ciampino_anagnina', dayMode).filter(
     (b) => timeToMinutes(b.dep) >= timeToMinutes(nowHHMM) - 3
@@ -310,7 +373,7 @@ export function buildMorningPlans(params: {
   const plans: CommutePlan[] = [];
 
   // Piano A: Treno Ciampino -> Frascati + Cotral Frascati -> Grottaferrata
-  for (const train of trainsCiampinoFrascati.slice(0, 3)) {
+  for (const train of trainsCF.slice(0, 3)) {
     if (train.status === 'cancelled') {
       plans.push({
         id: `plan-a-canc-${train.id}`,
@@ -447,6 +510,7 @@ export function buildMorningPlans(params: {
 
 export function buildReturnPlans(params: {
   nowHHMM: string;
+  isCustomSlot?: boolean;
   dayMode: DayMode;
   cotralGrottaFrascati: BusDeparture[];
   cotralGrottaAnagnina: BusDeparture[];
@@ -458,6 +522,7 @@ export function buildReturnPlans(params: {
 }): CommutePlan[] {
   const {
     nowHHMM,
+    isCustomSlot = false,
     dayMode,
     cotralGrottaFrascati,
     cotralGrottaAnagnina,
@@ -469,6 +534,24 @@ export function buildReturnPlans(params: {
   } = params;
 
   const plans: CommutePlan[] = [];
+  const trainsFC = mergeTrainCandidates(
+    trainsFrascatiCiampino,
+    STATIC_FL4_FRASCATI_CIAMPINO,
+    nowHHMM,
+    isCustomSlot
+  );
+  const trainsMC = mergeTrainCandidates(
+    trainsMarinoCiampino,
+    STATIC_FL4_MARINO_CIAMPINO,
+    nowHHMM,
+    isCustomSlot
+  );
+  const trainsAC = mergeTrainCandidates(
+    trainsAlbanoCiampino,
+    STATIC_FL4_ALBANO_CIAMPINO,
+    nowHHMM,
+    isCustomSlot
+  );
 
   // 1. Via Frascati: Cotral -> Frascati + Treno -> Ciampino
   const cFrascati = mergeCotralCandidates(
@@ -476,11 +559,12 @@ export function buildReturnPlans(params: {
     'grottaferrata_frascati',
     dayMode,
     nowHHMM,
-    suppressedKeys
+    suppressedKeys,
+    isCustomSlot
   );
   for (const bus of cFrascati.slice(0, 3)) {
     const busArrMins = timeToMinutes(bus.arr);
-    const train = trainsFrascatiCiampino.find(
+    const train = trainsFC.find(
       (t) =>
         t.status !== 'cancelled' &&
         timeToMinutes(t.departureTime) >= busArrMins + 4
@@ -533,7 +617,8 @@ export function buildReturnPlans(params: {
     'grottaferrata_anagnina',
     dayMode,
     nowHHMM,
-    suppressedKeys
+    suppressedKeys,
+    isCustomSlot
   );
   const atacReturnList = getAtac515ForDay('anagnina_ciampino', dayMode);
   for (const bus of cAnagnina.slice(0, 3)) {
@@ -588,16 +673,17 @@ export function buildReturnPlans(params: {
     'grottaferrata_albano',
     dayMode,
     nowHHMM,
-    suppressedKeys
+    suppressedKeys,
+    isCustomSlot
   );
   for (const bus of cAlbano.slice(0, 3)) {
     const busArrMins = timeToMinutes(bus.arr);
-    const trainAlbano = trainsAlbanoCiampino.find(
+    const trainAlbano = trainsAC.find(
       (t) =>
         t.status !== 'cancelled' &&
         timeToMinutes(t.departureTime) >= busArrMins + 5
     );
-    const trainMarino = trainsMarinoCiampino.find(
+    const trainMarino = trainsMC.find(
       (t) =>
         t.status !== 'cancelled' &&
         timeToMinutes(t.departureTime) >= timeToMinutes(bus.dep) + 15

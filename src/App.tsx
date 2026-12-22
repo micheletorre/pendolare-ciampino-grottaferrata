@@ -73,6 +73,7 @@ export function App() {
     return h >= 13 ? 'to_home' : 'to_work';
   });
   const [dayMode, setDayMode] = useState<DayMode>(() => getTodayDayMode());
+  const [searchTime, setSearchTime] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [nowHHMM, setNowHHMM] = useState<string>(() => getNowRomeHHMM());
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -239,23 +240,28 @@ export function App() {
     if (outcome === 'accepted') setInstallPrompt(null);
   };
 
+  const effectiveTime = searchTime ?? nowHHMM;
+  const isCustomSlot = searchTime !== null;
+
   const morningResult = useMemo(
     () =>
       buildMorningPlans({
-        nowHHMM,
+        nowHHMM: effectiveTime,
+        isCustomSlot,
         dayMode,
         trainsCiampinoFrascati: tCiampinoFrascati?.trains ?? [],
         cotralFrascatiGrotta: bFrascatiGrotta?.buses ?? [],
         cotralAnagninaGrotta: bAnagninaGrotta?.buses ?? [],
         suppressedKeys,
       }),
-    [nowHHMM, dayMode, tCiampinoFrascati, bFrascatiGrotta, bAnagninaGrotta, suppressedKeys]
+    [effectiveTime, isCustomSlot, dayMode, tCiampinoFrascati, bFrascatiGrotta, bAnagninaGrotta, suppressedKeys]
   );
 
   const returnPlans: CommutePlan[] = useMemo(
     () =>
       buildReturnPlans({
-        nowHHMM,
+        nowHHMM: effectiveTime,
+        isCustomSlot,
         dayMode,
         cotralGrottaFrascati: bGrottaFrascati?.buses ?? [],
         cotralGrottaAnagnina: bGrottaAnagnina?.buses ?? [],
@@ -266,7 +272,8 @@ export function App() {
         suppressedKeys,
       }),
     [
-      nowHHMM,
+      effectiveTime,
+      isCustomSlot,
       dayMode,
       bGrottaFrascati,
       bGrottaAnagnina,
@@ -430,6 +437,43 @@ export function App() {
                 </button>
               ))}
             </div>
+
+            <div className="slot-row" aria-label="Cerca per fascia oraria">
+              <button
+                type="button"
+                className={`slot-chip ${searchTime === null ? 'active' : ''}`}
+                onClick={() => setSearchTime(null)}
+              >
+                Adesso
+              </button>
+              {(commuteDir === 'to_work'
+                ? ['06:40', '07:30', '08:30', '09:30']
+                : ['12:30', '14:00', '17:00', '18:30']
+              ).map((slot) => (
+                <button
+                  key={slot}
+                  type="button"
+                  className={`slot-chip ${searchTime === slot ? 'active' : ''}`}
+                  onClick={() => setSearchTime(slot)}
+                >
+                  {slot}
+                </button>
+              ))}
+              <input
+                type="time"
+                className="slot-time-input"
+                value={searchTime ?? effectiveTime}
+                onChange={(e) => setSearchTime(e.target.value || null)}
+                aria-label="Orario partenza personalizzato"
+              />
+            </div>
+
+            {dayMode === 'ridotto' && (
+              <div className="reduced-note">
+                Modalità <strong>Feriale ridotto (chiusura scolastica)</strong> attiva: le
+                corse Cotral riflettono le riduzioni delle vacanze.
+              </div>
+            )}
           </section>
 
           {commuteDir === 'to_work' && morningResult.cancelledTrainAlert && (
