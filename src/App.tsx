@@ -290,6 +290,7 @@ export function App() {
       return getAtac515ForDay('ciampino_anagnina', dayMode).map((t) => ({
         dep: t.dep,
         arr: t.arr,
+        origin: 'Ciampino FS',
         dest: 'Anagnina (MA) · ATAC 515',
       }));
     }
@@ -297,12 +298,14 @@ export function App() {
       return getAtac515ForDay('anagnina_ciampino', dayMode).map((t) => ({
         dep: t.dep,
         arr: t.arr,
+        origin: 'Anagnina (MA)',
         dest: 'Kennedy / Stazione FS Ciampino · ATAC 515',
       }));
     }
     return getCotralScheduleForDay(scheduleTarget, dayMode).map((t) => ({
       dep: t.dep,
       arr: t.arr,
+      origin: t.origin,
       dest: t.dest,
     }));
   }, [scheduleTarget, dayMode]);
@@ -567,6 +570,11 @@ export function App() {
                                 {leg.statusLabel}
                               </span>
                             </div>
+                            {leg.origin && (
+                              <span className="origin-badge">
+                                Da {leg.origin}
+                              </span>
+                            )}
                             {leg.detail && (
                               <span className="leg-detail">
                                 {leg.detail}
@@ -796,8 +804,11 @@ export function App() {
                           <strong>
                             {b.busNumber ? `Bus ${b.busNumber}` : 'Programmato'}
                           </strong>
-                          <span>{b.destination}</span>
+                          <span>Dir. {b.destination}</span>
                         </div>
+                        {b.origin && (
+                          <span className="origin-badge">Da {b.origin}</span>
+                        )}
                         <div className="simple-sub">
                           {isSuppressed ? (
                             <span className="chip danger">Segnalato soppresso</span>
@@ -857,7 +868,12 @@ export function App() {
                       <span className="sched-arrow">→</span>
                       <span className="sched-arr">{r.arr}</span>
                     </div>
-                    <span className="sched-dest">{r.dest}</span>
+                    <div className="sched-meta">
+                      {r.origin && (
+                        <span className="origin-badge">Da {r.origin}</span>
+                      )}
+                      <span className="sched-dest">Dir. {r.dest}</span>
+                    </div>
                   </div>
                 ))}
               </div>

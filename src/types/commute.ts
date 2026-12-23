@@ -63,6 +63,7 @@ export interface BusDeparture {
   id: string;
   rideId: string;
   busNumber: string | null;
+  origin?: string | null;
   destination: string;
   destinationCode: string | null;
   scheduledTime: string;
@@ -117,6 +118,7 @@ export interface CommuteLeg {
   statusLabel: string;
   statusKind: 'ok' | 'warn' | 'danger' | 'sched';
   detail?: string;
+  origin?: string;
   rideId?: string;
   isLive?: boolean;
   suppressKey?: string;

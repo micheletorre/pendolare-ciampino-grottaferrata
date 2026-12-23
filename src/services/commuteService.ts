@@ -214,6 +214,7 @@ export async function loadRideTimeline(
 interface SimpleLegCandidate {
   dep: string;
   arr: string;
+  origin?: string | null;
   dest: string;
   isLive: boolean;
   rideId?: string;
@@ -273,6 +274,7 @@ function mergeCotralCandidates(
           return {
             dep,
             arr: b.arrivalTime!,
+            origin: b.origin ?? null,
             dest: b.destination,
             isLive: b.isLive,
             rideId: b.rideId,
@@ -310,6 +312,7 @@ function mergeCotralCandidates(
     .map((t): SimpleLegCandidate => ({
       dep: t.dep,
       arr: t.arr,
+      origin: t.origin,
       dest: t.dest,
       isLive: false,
       statusLabel: dayMode === 'ridotto' ? 'Orario ridotto GTFS' : 'Orario GTFS',
@@ -439,6 +442,7 @@ export function buildMorningPlans(params: {
           arrTime: matchingBus.arr,
           statusLabel: matchingBus.statusLabel,
           statusKind: matchingBus.statusKind,
+          origin: matchingBus.origin ?? undefined,
           detail: `Dir. ${matchingBus.dest}`,
           rideId: matchingBus.rideId,
           isLive: matchingBus.isLive,
@@ -490,6 +494,7 @@ export function buildMorningPlans(params: {
           arrTime: matchingCotral.arr,
           statusLabel: matchingCotral.statusLabel,
           statusKind: matchingCotral.statusKind,
+          origin: matchingCotral.origin ?? undefined,
           detail: `Dir. ${matchingCotral.dest}`,
           rideId: matchingCotral.rideId,
           isLive: matchingCotral.isLive,
@@ -592,6 +597,8 @@ export function buildReturnPlans(params: {
           arrTime: bus.arr,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
+          origin: bus.origin ?? undefined,
+          detail: `Dir. ${bus.dest}`,
           rideId: bus.rideId,
           isLive: bus.isLive,
           suppressKey: makeBusSuppressKey('grottaferrata_frascati', bus.dep),
@@ -649,6 +656,8 @@ export function buildReturnPlans(params: {
           arrTime: bus.arr,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
+          origin: bus.origin ?? undefined,
+          detail: `Dir. ${bus.dest}`,
           rideId: bus.rideId,
           isLive: bus.isLive,
           suppressKey: makeBusSuppressKey('grottaferrata_anagnina', bus.dep),
@@ -717,6 +726,7 @@ export function buildReturnPlans(params: {
           arrTime: busArrEst,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
+          origin: bus.origin ?? undefined,
           detail: `Dir. ${bus.dest}`,
           rideId: bus.rideId,
           isLive: bus.isLive,

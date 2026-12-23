@@ -371,6 +371,7 @@ export async function fetchLiveBuses(corridor: CotralCorridorId): Promise<BusesR
       id: `${card.stopId}-${idx}`,
       rideId: card.stopId,
       busNumber: card.busNumber,
+      origin: null,
       destination: card.destination,
       destinationCode: card.destinationCode,
       scheduledTime: card.scheduledTime,
@@ -388,6 +389,25 @@ export async function fetchLiveBuses(corridor: CotralCorridorId): Promise<BusesR
       originPalina: cfg.originPalina,
     };
   });
+
+  // Enrich direct buses with their origin stop ("Da ...") in parallel
+  const directCandidates = buses.filter((b) => b.isDirectRoute && /^\d+$/.test(b.rideId)).slice(0, 8);
+  await Promise.all(
+    directCandidates.map(async (b) => {
+      try {
+        const rideUrl = `https://cotralspa.it/wp-json/cotral/v1/get-bus-ride?id=${encodeURIComponent(
+          b.rideId
+        )}&isLive=${b.isLive ? 'true' : 'false'}`;
+        const raw = await fetchUrlText(rideUrl, 'application/json');
+        const parsed = JSON.parse(raw) as { busDepartureArrive?: string };
+        const firstPart = (parsed.busDepartureArrive ?? '').split(/<br\s*\/?>/i)[0] ?? '';
+        const cleanOrigin = stripTags(firstPart).replace(/\s*\(f\d+\)\s*$/i, '').trim();
+        if (cleanOrigin) b.origin = cleanOrigin;
+      } catch {
+        // Ignore individual ride lookup errors
+      }
+    })
+  );
 
   return {
     source: 'live',
