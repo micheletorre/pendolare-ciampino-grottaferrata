@@ -8,7 +8,6 @@ import {
   type CotralScheduledTrip,
 } from '../data/cotralSchedules';
 import {
-  STATIC_FL4_ALBANO_CIAMPINO,
   STATIC_FL4_CIAMPINO_FRASCATI,
   STATIC_FL4_FRASCATI_CIAMPINO,
   STATIC_FL4_MARINO_CIAMPINO,
@@ -520,10 +519,9 @@ export function buildReturnPlans(params: {
   dayMode: DayMode;
   cotralGrottaFrascati: BusDeparture[];
   cotralGrottaAnagnina: BusDeparture[];
-  cotralGrottaMarinoAlbano: BusDeparture[];
+  cotralGrottaMarino: BusDeparture[];
   trainsFrascatiCiampino: TrainDeparture[];
   trainsMarinoCiampino: TrainDeparture[];
-  trainsAlbanoCiampino: TrainDeparture[];
   suppressedKeys?: Set<string>;
 }): CommutePlan[] {
   const {
@@ -532,10 +530,9 @@ export function buildReturnPlans(params: {
     dayMode,
     cotralGrottaFrascati,
     cotralGrottaAnagnina,
-    cotralGrottaMarinoAlbano,
+    cotralGrottaMarino,
     trainsFrascatiCiampino,
     trainsMarinoCiampino,
-    trainsAlbanoCiampino,
     suppressedKeys = new Set<string>(),
   } = params;
 
@@ -549,12 +546,6 @@ export function buildReturnPlans(params: {
   const trainsMC = mergeTrainCandidates(
     trainsMarinoCiampino,
     STATIC_FL4_MARINO_CIAMPINO,
-    nowHHMM,
-    isCustomSlot
-  );
-  const trainsAC = mergeTrainCandidates(
-    trainsAlbanoCiampino,
-    STATIC_FL4_ALBANO_CIAMPINO,
     nowHHMM,
     isCustomSlot
   );
@@ -679,67 +670,56 @@ export function buildReturnPlans(params: {
     });
   }
 
-  // 3. Via Albano / Marino: Cotral -> Albano/Marino + Treno FL4 -> Ciampino
-  const cAlbano = mergeCotralCandidates(
-    cotralGrottaMarinoAlbano,
-    'grottaferrata_albano',
+  // 3. Via Marino: Cotral -> Marino + Treno FL4 -> Ciampino
+  const cMarino = mergeCotralCandidates(
+    cotralGrottaMarino,
+    'grottaferrata_marino',
     dayMode,
     nowHHMM,
     suppressedKeys,
     isCustomSlot
   );
-  for (const bus of cAlbano.slice(0, 3)) {
+  for (const bus of cMarino.slice(0, 3)) {
     const busArrMins = timeToMinutes(bus.arr);
-    const trainAlbano = trainsAC.find(
+    const chosenTrain = trainsMC.find(
       (t) =>
         t.status !== 'cancelled' &&
         timeToMinutes(t.departureTime) >= busArrMins + 5
     );
-    const trainMarino = trainsMC.find(
-      (t) =>
-        t.status !== 'cancelled' &&
-        timeToMinutes(t.departureTime) >= timeToMinutes(bus.dep) + 15
-    );
-
-    const chosenTrain = trainAlbano ?? trainMarino;
-    const hubName = trainAlbano ? 'Albano Laziale FS' : 'Marino Laziale FS';
-    const busArrEst = trainAlbano
-      ? bus.arr
-      : `${String(Math.floor((timeToMinutes(bus.dep) + 11) / 60) % 24).padStart(2, '0')}:${String((timeToMinutes(bus.dep) + 11) % 60).padStart(2, '0')}`;
     if (!chosenTrain) continue;
 
     plans.push({
-      id: `ret-castelli-${bus.dep}-${chosenTrain.id}`,
-      label: `Via ${trainAlbano ? 'Albano' : 'Marino'} · Cotral + Treno FL4`,
-      badge: trainAlbano ? 'Via Albano' : 'Via Marino',
+      id: `ret-marino-${bus.dep}-${chosenTrain.id}`,
+      label: 'Via Marino · Cotral + Treno FL4',
+      badge: 'Via Marino',
       totalMinutes: Math.max(
         1,
         timeToMinutes(chosenTrain.estimatedArrivalTime) - timeToMinutes(bus.dep)
       ),
       depTime: bus.dep,
       arrTime: chosenTrain.estimatedArrivalTime,
-      waitMinutes: timeToMinutes(chosenTrain.departureTime) - timeToMinutes(busArrEst),
+      waitMinutes: timeToMinutes(chosenTrain.departureTime) - busArrMins,
       legs: [
         {
           mode: 'cotral',
           title: bus.busNumber ? `Cotral n. ${bus.busNumber}` : 'Cotral',
           fromLabel: 'Grottaferrata P.za Tulliano',
-          toLabel: hubName,
+          toLabel: 'Marino Laziale FS',
           depTime: bus.dep,
           scheduledDepTime: bus.scheduledDep,
-          arrTime: busArrEst,
+          arrTime: bus.arr,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
           origin: bus.origin ?? undefined,
           detail: `Dir. ${bus.dest}`,
           rideId: bus.rideId,
           isLive: bus.isLive,
-          suppressKey: makeBusSuppressKey('grottaferrata_albano', bus.dep),
+          suppressKey: makeBusSuppressKey('grottaferrata_marino', bus.dep),
         },
         {
           mode: 'train',
           title: `Treno ${chosenTrain.lineBadge} ${chosenTrain.trainNumber}`,
-          fromLabel: hubName,
+          fromLabel: 'Marino Laziale FS',
           toLabel: 'Ciampino FS',
           depTime: chosenTrain.departureTime,
           arrTime: chosenTrain.estimatedArrivalTime,

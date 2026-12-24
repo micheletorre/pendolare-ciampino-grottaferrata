@@ -82,12 +82,11 @@ export function App() {
   const [tCiampinoFrascati, setTCiampinoFrascati] = useState<TrainsApiResponse | null>(null);
   const [tFrascatiCiampino, setTFrascatiCiampino] = useState<TrainsApiResponse | null>(null);
   const [tMarinoCiampino, setTMarinoCiampino] = useState<TrainsApiResponse | null>(null);
-  const [tAlbanoCiampino, setTAlbanoCiampino] = useState<TrainsApiResponse | null>(null);
   const [bFrascatiGrotta, setBFrascatiGrotta] = useState<BusesResponse | null>(null);
   const [bGrottaFrascati, setBGrottaFrascati] = useState<BusesResponse | null>(null);
   const [bAnagninaGrotta, setBAnagninaGrotta] = useState<BusesResponse | null>(null);
   const [bGrottaAnagnina, setBGrottaAnagnina] = useState<BusesResponse | null>(null);
-  const [bGrottaAlbano, setBGrottaAlbano] = useState<BusesResponse | null>(null);
+  const [bGrottaMarino, setBGrottaMarino] = useState<BusesResponse | null>(null);
 
   // Standalone Trains tab
   const [trainFrom, setTrainFrom] = useState<StationId>('ciampino');
@@ -130,20 +129,18 @@ export function App() {
       setBFrascatiGrotta(bfg);
       setBAnagninaGrotta(bag);
     } else {
-      const [tfc, tmc, tac, bgf, bga, bgalb] = await Promise.all([
+      const [tfc, tmc, bgf, bga, bgm] = await Promise.all([
         loadTrains('frascati', 'ciampino'),
         loadTrains('marino', 'ciampino'),
-        loadTrains('albano', 'ciampino'),
         loadBuses('grottaferrata_frascati'),
         loadBuses('grottaferrata_anagnina'),
-        loadBuses('grottaferrata_albano'),
+        loadBuses('grottaferrata_marino'),
       ]);
       setTFrascatiCiampino(tfc);
       setTMarinoCiampino(tmc);
-      setTAlbanoCiampino(tac);
       setBGrottaFrascati(bgf);
       setBGrottaAnagnina(bga);
-      setBGrottaAlbano(bgalb);
+      setBGrottaMarino(bgm);
     }
     setLoading(false);
   }, [commuteDir]);
@@ -265,10 +262,9 @@ export function App() {
         dayMode,
         cotralGrottaFrascati: bGrottaFrascati?.buses ?? [],
         cotralGrottaAnagnina: bGrottaAnagnina?.buses ?? [],
-        cotralGrottaMarinoAlbano: bGrottaAlbano?.buses ?? [],
+        cotralGrottaMarino: bGrottaMarino?.buses ?? [],
         trainsFrascatiCiampino: tFrascatiCiampino?.trains ?? [],
         trainsMarinoCiampino: tMarinoCiampino?.trains ?? [],
-        trainsAlbanoCiampino: tAlbanoCiampino?.trains ?? [],
         suppressedKeys,
       }),
     [
@@ -277,10 +273,9 @@ export function App() {
       dayMode,
       bGrottaFrascati,
       bGrottaAnagnina,
-      bGrottaAlbano,
+      bGrottaMarino,
       tFrascatiCiampino,
       tMarinoCiampino,
-      tAlbanoCiampino,
       suppressedKeys,
     ]
   );
