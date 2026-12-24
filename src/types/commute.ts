@@ -114,6 +114,7 @@ export interface CommuteLeg {
   fromLabel: string;
   toLabel: string;
   depTime: string;
+  scheduledDepTime?: string;
   arrTime: string;
   statusLabel: string;
   statusKind: 'ok' | 'warn' | 'danger' | 'sched';
@@ -132,6 +133,7 @@ export interface CommutePlan {
   cancelled?: boolean;
   totalMinutes: number;
   depTime: string;
+  scheduledDepTime?: string;
   arrTime: string;
   waitMinutes: number;
   legs: CommuteLeg[];

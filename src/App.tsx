@@ -559,6 +559,9 @@ export function App() {
                             <div className="leg-top">
                               <strong>{leg.title}</strong>
                               <span>
+                                {leg.scheduledDepTime && (
+                                  <s className="strike-time">{leg.scheduledDepTime}</s>
+                                )}{' '}
                                 {leg.depTime} → {leg.arrTime}
                               </span>
                             </div>
@@ -796,6 +799,9 @@ export function App() {
                       }
                     >
                       <div className="simple-time">
+                        {b.estimatedTime && b.estimatedTime !== b.scheduledTime && (
+                          <s className="strike-time">{b.scheduledTime}</s>
+                        )}
                         <strong>{dep}</strong>
                         {b.arrivalTime && <span>→ {b.arrivalTime}</span>}
                       </div>

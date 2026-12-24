@@ -213,6 +213,7 @@ export async function loadRideTimeline(
 
 interface SimpleLegCandidate {
   dep: string;
+  scheduledDep?: string;
   arr: string;
   origin?: string | null;
   dest: string;
@@ -230,12 +231,9 @@ function mergeTrainCandidates(
   isCustomSlot: boolean
 ): TrainDeparture[] {
   const minMins = timeToMinutes(targetHHMM) - 5;
-  const liveFiltered = liveTrains.filter(
-    (t) => timeToMinutes(t.departureTime) >= minMins
-  );
-  if (!isCustomSlot && liveFiltered.length > 0) {
-    return liveFiltered;
-  }
+  const liveFiltered = !isCustomSlot
+    ? liveTrains.filter((t) => timeToMinutes(t.departureTime) >= minMins)
+    : [];
   const liveTimes = new Set(liveFiltered.map((t) => t.departureTime));
   const staticFiltered = staticTrains.filter(
     (t) => timeToMinutes(t.departureTime) >= minMins && !liveTimes.has(t.departureTime)
@@ -273,6 +271,7 @@ function mergeCotralCandidates(
           const dep = b.estimatedTime ?? b.scheduledTime;
           return {
             dep,
+            scheduledDep: b.scheduledTime !== dep ? b.scheduledTime : undefined,
             arr: b.arrivalTime!,
             origin: b.origin ?? null,
             dest: b.destination,
@@ -439,6 +438,7 @@ export function buildMorningPlans(params: {
           fromLabel: 'Frascati P.za Marconi',
           toLabel: 'Grottaferrata P.za Tulliano',
           depTime: matchingBus.dep,
+          scheduledDepTime: matchingBus.scheduledDep,
           arrTime: matchingBus.arr,
           statusLabel: matchingBus.statusLabel,
           statusKind: matchingBus.statusKind,
@@ -491,6 +491,7 @@ export function buildMorningPlans(params: {
           fromLabel: 'Roma Anagnina (f3582)',
           toLabel: 'Grottaferrata P.za Tulliano',
           depTime: matchingCotral.dep,
+          scheduledDepTime: matchingCotral.scheduledDep,
           arrTime: matchingCotral.arr,
           statusLabel: matchingCotral.statusLabel,
           statusKind: matchingCotral.statusKind,
@@ -594,6 +595,7 @@ export function buildReturnPlans(params: {
           fromLabel: 'Grottaferrata P.za Tulliano',
           toLabel: 'Frascati P.za Marconi',
           depTime: bus.dep,
+          scheduledDepTime: bus.scheduledDep,
           arrTime: bus.arr,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
@@ -653,6 +655,7 @@ export function buildReturnPlans(params: {
           fromLabel: 'Grottaferrata P.za Tulliano',
           toLabel: 'Roma Anagnina (MA)',
           depTime: bus.dep,
+          scheduledDepTime: bus.scheduledDep,
           arrTime: bus.arr,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
@@ -723,6 +726,7 @@ export function buildReturnPlans(params: {
           fromLabel: 'Grottaferrata P.za Tulliano',
           toLabel: hubName,
           depTime: bus.dep,
+          scheduledDepTime: bus.scheduledDep,
           arrTime: busArrEst,
           statusLabel: bus.statusLabel,
           statusKind: bus.statusKind,
